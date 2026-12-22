@@ -111,7 +111,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <div class="card scroll"><h3>Por campaña, 14-20 dic</h3><table id="tMw"></table></div>
 <div class="card scroll"><h3>Por campaña, 1-20 dic</h3><table id="tMm"></table></div>
 </div>
-<div class="card scroll" style="margin-top:14px"><h3>Anuncios de la semana pasada (2026)</h3><table id="tAds"></table><p class="small">La CBO antigua (UGC_02, Mujerhoy) y el remarketing de catálogo siguen activos: 485 € en diciembre con un retorno de 0,7-0,8.</p></div>
+<div class="card scroll" style="margin-top:14px"><h3>Anuncios de la semana pasada (2026)</h3><table id="tAds"></table><p class="small">La campaña CBO se reutiliza desde el 17 para el escalado de Letizia (ROAS 2,93 esa semana). Antes, del 1 al 13, sus conjuntos antiguos invirtieron 309 € con 140 € de ventas.</p></div>
 </details>
 </div></section>
 
@@ -173,8 +173,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <li><b>Calendario y emails, 1-5 dic (−2.500 €).</b> El Cyber Monday 2025 cayó el 1 de diciembre; en 2026 no hubo ningún email esos días y Meta no vendió. No se recupera, pero hay que tenerlo en cuenta al comparar.</li>
 <li><b>Google pagado es el agujero del mes (−2.359 € en la tienda).</b> Sin PMax se pierde volumen. Parte vuelve por orgánico (+777 €).</li>
 <li><b>Email de campañas (−1.680 € según Klaviyo).</b> Más envíos genéricos, menos clics. Los flujos sí crecen.</li>
-<li><b>Meta crece:</b> +589 € de valor con +275 € de inversión en 1-20 dic, y retorno 3,00 la semana pasada frente a 2,46. Quedan 485 € gastados en la CBO antigua y el remarketing de catálogo, que pierden dinero.</li>
-<li><b>La semana pasada ya casi iguala 2025 (−6 %)</b>, con un retorno conjunto de 5,1 € por euro invertido frente a 3,3 €. No es que vendamos sin retorno; vendemos con menos inversión y menos volumen.</li>
+<li><b>Meta crece:</b> +589 € de valor con +275 € de inversión en 1-20 dic, y retorno 3,00 la semana pasada frente a 2,46. Lo que no funcionó: 431 € entre la CBO antigua (del 1 al 13) y el remarketing de catálogo, con 227 € de ventas. Desde el 17 la inversión va a Firmeza y al escalado.</li>
+<li><b>La semana pasada ya casi iguala 2025 (−6 %)</b>, con un MER global de 5,10 frente a 3,27 y un MER paid de 2,70 frente a 2,62. No es que vendamos sin retorno; vendemos con menos inversión y menos volumen.</li>
 </ol></div>
 <p class="small" style="margin-top:18px">Fuentes: Shopify (informes de ventas por día, canal de referencia, producto y tipo de cliente), Meta Ads Manager (informes por día, campaña y anuncio, atribución por defecto), Google Ads (informe por día, campañas y productos) y Klaviyo (campañas y flujos, atribución de Klaviyo). Datos extraídos el 21 dic 2026.</p>
 </div></section>
@@ -217,7 +217,7 @@ function kpis(el,a,b){
  ['Meta: inversión → valor',`${eur(s.m26)} → ${eur(s.mv26)}`,`2025: ${eur(s.m25)} → ${eur(s.mv25)} · retorno ${r2(s.mv26/s.m26)} vs ${r2(s.mv25/s.m25)}`],
  ['Google: coste → valor',`${eur(s.g26)} → ${eur(s.gv26)}`,`2025: ${eur(s.g25)} → ${eur(s.gv25)} · retorno ${r2(s.gv26/s.g26)} vs ${r2(s.gv25/s.g25)}`],
  ['Klaviyo campañas (su atribución)',eur(s.k26),`vs ${eur(s.k25)} · ${dif(s.k26,s.k25)}`],
- ['Tienda por € invertido (Meta + Google)',r2(s.s26/t26)+' €',`vs ${r2(s.s25/t25)} € · inversión ${eur(t26)} vs ${eur(t25)}`]];
+ ['MER global (tienda / inversión Meta + Google)',r2(s.s26/t26),`vs ${r2(s.s25/t25)} · MER paid ${r2((s.mv26+s.gv26)/t26)} vs ${r2((s.mv25+s.gv25)/t25)} · inversión ${eur(t26)} vs ${eur(t25)}`]];
  document.getElementById(el).innerHTML=c.map(x=>`<div class="card"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
 }
 function bars(el,rows){
@@ -233,7 +233,7 @@ const campRows=(o,k)=>[...o.c26.map(r=>['2026 · '+r[0],eur(r[1]),r2(r[2]).repla
 kpis('wk',14,20);kpis('mo',1,20);
 function cardH(l,b,s){return `<div class="card"><span>${l}</span><b>${b}</b><span>${s}</span></div>`}
 const fill=(id,a)=>document.getElementById(id).innerHTML=a.map(x=>cardH(...x)).join('');
-fill('kM',[['Inversión 1-20 dic','1.337 €','vs 1.062 € · '+dif(1336.76,1061.74)],['Ventas atribuidas por Meta','2.899 €','vs 2.311 € · '+dif(2899.06,2310.53)],['Compras','59','vs 36 · retorno 2,17 vs 2,18'],['Semana pasada: retorno','3,00','vs 2,46 · 36 compras vs 14'],['CBO antigua + remarketing catálogo','485 €','invertidos en diciembre · retorno 0,7-0,8'],['Mejor anuncio de la semana','COMUNICADO V4','8 compras · 460 € con 67 € invertidos']]);
+fill('kM',[['Inversión 1-20 dic','1.337 €','vs 1.062 € · '+dif(1336.76,1061.74)],['Ventas atribuidas por Meta','2.899 €','vs 2.311 € · '+dif(2899.06,2310.53)],['Compras','59','vs 36 · retorno 2,17 vs 2,18'],['Semana pasada: retorno','3,00','vs 2,46 · 36 compras vs 14'],['Lo que no funcionó (ya corregido)','431 €','CBO antigua (1-13 dic) y remarketing de catálogo · 227 € de ventas'],['Mejor anuncio de la semana','COMUNICADO V4','8 compras · 460 € con 67 € invertidos']]);
 fill('kG',[['Coste 1-20 dic','795 €','vs 1.998 € · '+dif(794.69,1997.91)],['Ventas atribuidas por Google','1.691 €','vs 4.924 € · '+dif(1690.97,4924.29)],['Campaña de marca: retorno','3,17','vs 3,81 en 2025 · 521 € vs 700 € invertidos']]);
 fill('kK',[['Campañas (8 envíos)','2.086 €','vs 3.766 € · '+dif(2086,3766)],['Pedidos de campañas','24','vs 48 · clics 1,3-2,4 % vs 2-9,5 %'],['Flujos automáticos','1.195 €','vs 754 € · '+dif(1195,754)]]);
 bars('bPm',PM.slice(0,8).map(r=>[r[0]+' ('+r2(r[4]).replace(',00','')+')',r[3]]));
@@ -286,7 +286,7 @@ function draw(){
  const m=[...K26.map(k=>[k[0],'2026',k[1],k[4]]),...K25.map(k=>[k[0],'2025',k[1],k[4]])].filter(k=>k[0]>=A&&k[0]<=B).sort((x,y)=>x[0]-y[0]);
  document.getElementById('mails').textContent=m.length?'Emails de campaña en el rango: '+m.map(k=>`${k[0]} dic ${k[1]} «${k[2]}» (${eur(k[3])})`).join(' · '):'Ningún email de campaña en el rango.';
  const s=stats(A,B),t26=s.m26+s.g26,t25=s.m25+s.g25;
- const R=[['Tienda (Shopify)',s.s26,s.s25,1],['Pedidos',s.o26,s.o25,0],['Meta: inversión',s.m26,s.m25,1],['Meta: valor (atribución Meta)',s.mv26,s.mv25,1],['Meta: compras',s.mp26,s.mp25,0],['Meta: retorno',s.mv26/s.m26,s.mv25/s.m25,2],['Google: coste',s.g26,s.g25,1],['Google: valor (atribución Google)',s.gv26,s.gv25,1],['Google: conversiones',s.gc26,s.gc25,2],['Google: retorno',s.gv26/s.g26,s.gv25/s.g25,2],['Klaviyo campañas: ventas',s.k26,s.k25,1],['Inversión total',t26,t25,1],['Tienda por € invertido',s.s26/t26,s.s25/t25,2]];
+ const R=[['Tienda (Shopify)',s.s26,s.s25,1],['Pedidos',s.o26,s.o25,0],['Meta: inversión',s.m26,s.m25,1],['Meta: valor (atribución Meta)',s.mv26,s.mv25,1],['Meta: compras',s.mp26,s.mp25,0],['Meta: retorno',s.mv26/s.m26,s.mv25/s.m25,2],['Google: coste',s.g26,s.g25,1],['Google: valor (atribución Google)',s.gv26,s.gv25,1],['Google: conversiones',s.gc26,s.gc25,2],['Google: retorno',s.gv26/s.g26,s.gv25/s.g25,2],['Klaviyo campañas: ventas',s.k26,s.k25,1],['Inversión total',t26,t25,1],['MER global (tienda / inversión)',s.s26/t26,s.s25/t25,2],['MER paid (ventas atribuidas / inversión)',(s.mv26+s.gv26)/t26,(s.mv25+s.gv25)/t25,2]];
  R.push(...CH.map(k=>['Tienda · '+k,sum(D.ch[k]['2026'],A,B),sum(D.ch[k]['2025'],A,B),1]));
  const f=(v,t)=>t===1?eur(v):t===2?r2(v):nf.format(v);
  table('tR',[`${A}-${B} dic`,'2026','2025','Diferencia','%'],R.map(r=>[r[0],f(r[1],r[3]),f(r[2],r[3]),r[3]===1?dif(r[1],r[2]):`<span class="${r[1]<r[2]?'neg':'pos'}">${r[1]<r[2]?'▼ ':r[1]>r[2]?'▲ ':''}${f(Math.abs(r[1]-r[2]),r[3])}</span>`,isFinite(pct(r[1],r[2]))&&r[2]?nf.format(pct(r[1],r[2]))+' %':'—']));
